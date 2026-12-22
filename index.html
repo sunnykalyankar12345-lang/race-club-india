@@ -1,53 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909"><title>Race Club India</title>
-<style>
-:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--gold:#d6ad55;--gold2:#f0d48b;--muted:#9a9a9a;--line:#303030;--white:#f7f4ed}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:82px;background:linear-gradient(180deg,#101010 0,#090909 260px)}
-header{padding:20px 18px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0b0bf2;backdrop-filter:blur(12px);z-index:5}
-.brand{display:flex;gap:10px;align-items:center}.crest{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:21px}.brand b{display:block;letter-spacing:1.5px;font-size:14px}.brand small{color:var(--gold);font-size:9px;letter-spacing:2.5px}
-.pill{border:1px solid #65502b;color:var(--gold2);border-radius:20px;padding:7px 11px;font-size:11px;letter-spacing:.5px}
-main{padding:18px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:700}.hero{border:1px solid #594622;border-radius:18px;padding:22px 19px;margin-bottom:22px;background:radial-gradient(ellipse at 90% 20%,#4b371b88,transparent 48%),linear-gradient(135deg,#242019,#101010 70%);position:relative;overflow:hidden}.hero:after{content:"♞";position:absolute;right:9px;bottom:-28px;font-size:150px;color:#d6ad5517}.hero h1{font-family:Georgia,serif;font-size:31px;line-height:1.12;margin:9px 0}.hero p{color:#c1b9a8;font-size:13px;max-width:270px;margin:0 0 17px}.btn{background:linear-gradient(135deg,var(--gold2),#b78a36);color:#17120a;border:0;border-radius:9px;padding:11px 15px;font-weight:800;font-size:12px;letter-spacing:.4px;cursor:pointer}.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.section-head h2{font:22px Georgia,serif;margin:0}.muted{color:var(--muted);font-size:12px}.link{color:var(--gold);font-size:12px;background:none;border:0;cursor:pointer}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 20px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}.stat strong{display:block;color:var(--gold2);font:22px Georgia}.stat span{font-size:10px;color:var(--muted)}
-.race{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}.race-top{display:flex;justify-content:space-between;gap:8px}.track{font-weight:700}.tag{font-size:10px;color:var(--gold2);background:#4a381b66;border:1px solid #6b522a;border-radius:20px;padding:4px 8px;white-space:nowrap}.race-meta{color:var(--muted);font-size:11px;margin:5px 0 12px}.race-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:#c9c1b2}
-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:#111;border-top:1px solid var(--line);padding:8px 4px max(8px,env(safe-area-inset-bottom));z-index:8}
-nav button{background:none;border:0;color:#8f8f8f;font-size:10px;padding:5px;cursor:pointer}nav button span{display:block;font-size:19px;margin-bottom:2px}nav button.active{color:var(--gold2)}
-.page{display:none}.page.active{display:block}
-.search{width:100%;background:#171717;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;margin:8px 0 12px;outline:none}
-.filters{display:flex;gap:7px;overflow:auto;padding-bottom:5px}.filter{border:1px solid var(--line);background:#151515;color:#bbb;border-radius:20px;padding:7px 12px;font-size:11px;white-space:nowrap}.filter.on{border-color:var(--gold);color:var(--gold2)}
-.horse{display:flex;align-items:center;gap:12px}.horse-icon{width:48px;height:48px;border-radius:12px;background:#302719;color:var(--gold);display:grid;place-items:center;font-size:25px}.horse h3{margin:0;font-size:14px}.horse p{margin:3px 0;color:var(--muted);font-size:11px}
-.detail{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:13px;margin:10px 0}
-.plan{border:1px solid #755a2d;background:linear-gradient(145deg,#251f14,#131313);border-radius:16px;padding:19px;margin-top:15px}.plan h2{font:26px Georgia;margin:8px 0}.price{font:32px Georgia;color:var(--gold2)}.plan li{color:#c9c1b2;font-size:13px;margin:9px 0}
-.wallet-card{border:1px solid #755a2d;background:radial-gradient(ellipse at 90% 10%,#4b371b88,transparent 55%),linear-gradient(145deg,#251f14,#111);border-radius:16px;padding:18px;margin:14px 0}.balance{font:34px Georgia;color:var(--gold2);margin:6px 0}.wallet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.wallet-action{border:1px solid #6b522a;background:#19150f;color:var(--gold2);border-radius:12px;padding:14px 8px;font-weight:700;cursor:pointer}.wallet-action span{display:block;font-size:22px;margin-bottom:5px}.field{width:100%;background:#171717;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;margin:6px 0 12px}.notice{border:1px solid #6b522a;background:#211b10;color:#d7c49a;border-radius:10px;padding:12px;font-size:11px;line-height:1.5;margin:14px 0}.transaction{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.transaction small{display:block;color:var(--muted);margin-top:3px}.wallet-panel{display:none}.wallet-panel.active{display:block}.note{font-size:10px;color:#777;margin-top:22px;line-height:1.5}.empty{color:var(--muted);text-align:center;padding:25px 5px}
-@media(min-width:600px){body{padding:18px 0}.app{border:1px solid #292929;border-radius:22px;overflow:hidden;min-height:850px}header{position:relative}nav{position:sticky;transform:none;left:auto;width:100%;margin-top:-82px}}
-</style></head>
-<body><div class="app">
-<header><div class="brand"><div class="crest">♞</div><div><b>RACE CLUB INDIA</b><small>THE RACING COMMUNITY</small></div></div><div class="pill">BETA • INDIA</div></header>
-<main>
-<section id="home" class="page active">
-<div class="hero"><div class="eyebrow">WELCOME TO THE CLUB</div><h1>Feel the thrill.<br><span style="color:var(--gold2)">Know the race.</span></h1><p>Your home for Indian horse racing information, race cards, horse profiles and results.</p><button class="btn" onclick="showPage('races')">EXPLORE RACE CARDS&nbsp; →</button></div>
-<div class="eyebrow">YOUR RACING DASHBOARD</div><div class="stats"><div class="stat"><strong>—</strong><span>UPCOMING RACES</span></div><div class="stat"><strong>—</strong><span>HORSE PROFILES</span></div><div class="stat"><strong>—</strong><span>TRACKS COVERED</span></div></div>
-<div class="section-head"><h2>Featured race cards</h2><button class="link" onclick="showPage('races')">View all →</button></div>
-<div class="race"><div class="race-top"><div class="track">Hyderabad Race Club</div><span class="tag">DEMO DATA</span></div><div class="race-meta">Sample meeting · Race card preview</div><div class="race-bottom"><span>Race details coming soon</span><button class="link" onclick="showPage('races')">Open card →</button></div></div>
-<div class="section-head"><h2>Built for racing fans</h2></div><div class="detail"><div class="horse"><div class="horse-icon">♞</div><div><b>Race information, all in one place</b><p class="muted">Discover race meetings, runners, results and horse histories.</p></div></div></div>
-</section>
-<section id="races" class="page"><div class="eyebrow">RACE CALENDAR</div><div class="section-head"><h2>Race cards</h2><span class="tag">PREVIEW</span></div><p class="muted">Browse the prototype race-card experience. Live fixtures will be added after data partnerships are confirmed.</p><input class="search" id="raceSearch" placeholder="Search racecourse..." oninput="filterRaces()"><div class="filters"><button class="filter on" onclick="setFilter(this,'All')">All</button><button class="filter" onclick="setFilter(this,'Hyderabad')">Hyderabad</button><button class="filter" onclick="setFilter(this,'Mumbai')">Mumbai</button><button class="filter" onclick="setFilter(this,'Bengaluru')">Bengaluru</button></div>
-<div id="raceList"><div class="race race-item" data-track="hyderabad"><div class="race-top"><b>Hyderabad Race Club</b><span class="tag">SAMPLE</span></div><div class="race-meta">Race meeting · Fixture details pending</div><div class="race-bottom"><span>Official data not connected</span><span>—</span></div></div><div class="race race-item" data-track="mumbai"><div class="race-top"><b>Mahalakshmi Racecourse · Mumbai</b><span class="tag">SAMPLE</span></div><div class="race-meta">Race meeting · Fixture details pending</div><div class="race-bottom"><span>Official data not connected</span><span>—</span></div></div><div class="race race-item" data-track="bengaluru"><div class="race-top"><b>Bangalore Turf Club</b><span class="tag">SAMPLE</span></div><div class="race-meta">Race meeting · Fixture details pending</div><div class="race-bottom"><span>Official data not connected</span><span>—</span></div></div></div>
-</section>
-<section id="horses" class="page"><div class="eyebrow">HORSE DIRECTORY</div><div class="section-head"><h2>Horse profiles</h2></div><p class="muted">A place for verified horse records, career history and performance statistics.</p><input class="search" placeholder="Search horse name..." oninput="document.getElementById('horseDemo').style.display=this.value?'none':'block';document.getElementById('horseEmpty').style.display=this.value?'block':'none'"><div id="horseDemo" class="detail"><div class="horse"><div class="horse-icon">♞</div><div><h3>Horse profiles coming soon</h3><p>Verified runner and pedigree data will appear here.</p></div></div></div><div id="horseEmpty" class="empty" style="display:none">No matching demo profiles. Official horse data is not connected yet.</div></section>
-<section id="wallet" class="page"><div class="eyebrow">MEMBER ACCOUNT</div><div class="section-head"><h2>My wallet</h2><span class="tag">DEMO ONLY</span></div><div class="wallet-card"><div class="muted">AVAILABLE BALANCE</div><div class="balance">₹0.00</div><div class="muted">No real funds are held in this prototype.</div></div><div class="wallet-actions"><button class="wallet-action" onclick="showWalletPanel('deposit')"><span>＋</span>Deposit</button><button class="wallet-action" onclick="showWalletPanel('withdraw')"><span>↗</span>Withdraw</button></div><div id="depositPanel" class="detail wallet-panel"><b>Deposit funds</b><p class="muted">Choose an amount to preview the deposit flow.</p><label class="muted" for="depositAmount">Amount (₹)</label><input class="field" id="depositAmount" type="number" min="1" max="100000" placeholder="Enter amount"><button class="btn" style="width:100%" onclick="demoPayment('deposit')">CONTINUE</button></div><div id="withdrawPanel" class="detail wallet-panel"><b>Withdraw unused balance</b><p class="muted">Withdrawals would require verified identity and bank details.</p><label class="muted" for="withdrawAmount">Amount (₹)</label><input class="field" id="withdrawAmount" type="number" min="1" max="100000" placeholder="Enter amount"><button class="btn" style="width:100%" onclick="demoPayment('withdraw')">REQUEST WITHDRAWAL</button></div><div class="notice">🔒 DEMO WALLET ONLY — No money can be deposited or withdrawn. A compliant payment provider, KYC checks, secure backend and legal review are required before real transactions can be enabled.</div><div class="section-head"><h2>Recent activity</h2></div><div class="detail"><div class="transaction"><div>Wallet created<small>Prototype account</small></div><b>₹0.00</b></div><div class="muted" style="padding-top:12px">Your real transaction history will appear here after secure payment integration.</div></div></section>
-<section id="membership" class="page"><div class="eyebrow">MEMBERSHIP</div><div class="section-head"><h2>Join the club</h2></div><p class="muted">A subscription experience for racing fans. Pricing and benefits are illustrative until launch.</p><div class="plan"><div class="eyebrow">RACE CLUB MEMBER</div><h2>Founding Member</h2><div class="price">Coming soon</div><ul><li>Race cards and meeting information</li><li>Horse profiles and career records</li><li>Results and performance history</li><li>Personal racing dashboard</li></ul><button class="btn" style="width:100%" onclick="alert('Membership checkout will be enabled after launch setup.')">MEMBERSHIP COMING SOON</button></div><p class="note">No payments are collected in this prototype. Subscription pricing, payment gateway and member access controls will be configured before launch.</p></section>
-</main>
-<nav><button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button><button data-page="races" onclick="showPage('races')"><span>🏇</span>Race Cards</button><button data-page="horses" onclick="showPage('horses')"><span>♞</span>Horses</button><button data-page="membership" onclick="showPage('membership')"><span>♛</span>Membership</button><button data-page="wallet" onclick="showPage('wallet')"><span>₹</span>Wallet</button></nav>
-</div>
-<script>
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
-function showWalletPanel(which){document.querySelectorAll('.wallet-panel').forEach(p=>p.classList.remove('active'));document.getElementById(which+'Panel').classList.add('active')}
-function demoPayment(which){const id=which==='deposit'?'depositAmount':'withdrawAmount';const amount=Number(document.getElementById(id).value);if(!Number.isFinite(amount)||amount<=0){alert('Please enter a valid amount.');return}alert('Demo only: '+(which==='deposit'?'Deposit':'Withdrawal')+' flow preview for ₹'+amount.toFixed(2)+'. No payment was made and no money moved.');}
-let activeFilter='all';
-function setFilter(el,name){document.querySelectorAll('.filter').forEach(b=>b.classList.remove('on'));el.classList.add('on');activeFilter=name.toLowerCase();filterRaces()}
-function filterRaces(){let q=(document.getElementById('raceSearch').value||'').toLowerCase();document.querySelectorAll('.race-item').forEach(el=>{let t=el.dataset.track;el.style.display=(activeFilter==='all'||t===activeFilter)&&el.innerText.toLowerCase().includes(q)?'block':'none'})}
-</script></body></html>
+♞
+RACE CLUB INDIA
+THE RACING COMMUNITY
+BETA • INDIA
+WELCOME TO THE CLUB
+Feel the thrill. Know the race.
+Your home for Indian horse racing information, race cards, horse profiles and results.
+EXPLORE RACE CARDS  →
+YOUR RACING DASHBOARD
+—
+UPCOMING RACES
+—
+HORSE PROFILES
+—
+TRACKS COVERED
+Featured race cards
+View all →
+Hyderabad Race Club
+DEMO DATA
+Sample meeting · Race card preview
+Race details coming soon
+Open card →
+Built for racing fans
+♞
+Race information, all in one place
+Discover race meetings, runners, results and horse histories.
+⌂
+Home
+🏇
+Race Cards
+♞
+Horses
+♛
+Membership
+₹
+Wallet
